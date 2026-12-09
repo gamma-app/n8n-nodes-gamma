@@ -8,20 +8,13 @@
 #
 # ─── ONE-TIME SETUP ───────────────────────────────────────────────────────────
 #
-# Option A — OIDC trusted publishing (preferred, no long-lived secret):
+# OIDC trusted publishing (no long-lived secret):
 #   npmjs.com -> the package -> Settings -> Publish access -> Trusted Publishers
 #   -> Add a publisher -> GitHub Actions:
 #     Repository owner: gamma-app
 #     Repository name:  n8n-nodes-gamma
 #     Workflow name:    publish.yml      (the filename, not the `name:` below)
 #     Environment:      (leave blank)
-#   Leave the NPM_TOKEN secret unset; npm authenticates via GitHub's OIDC token.
-#
-# Option B — npm granular access token (fallback):
-#   Create a Granular Access Token scoped to this package with read+write publish
-#   rights, then store it as the NPM_TOKEN Actions secret.
-#
-# Either way, provenance is signed by GitHub's OIDC infrastructure.
 #
 # ─── RELEASING ────────────────────────────────────────────────────────────────
 #
@@ -84,13 +77,7 @@ jobs:
 
       - name: Publish to npm with provenance
         # `--access public` is required for a scoped package.
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          fi
-          npm publish --provenance --access public
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
 
       - name: Create the GitHub Release
         # Notes come from CHANGELOG.md, which is written by hand during review,
