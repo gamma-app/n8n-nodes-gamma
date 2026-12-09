@@ -338,22 +338,16 @@ This repo uses **npm**, matching the starter and the rest of n8n's toolchain, so
 `package-lock.json` must stay committed — `npm ci` fails without it.
 `--access public` is required for a scoped package.
 
-Two things not to copy verbatim from the starter:
-
-1. **The token guard.** The starter writes
-   `[ -n "$NPM_TOKEN" ] && npm config set ...`. GitHub runs `run:` blocks under
-   `bash -e`, so when `NPM_TOKEN` is unset that statement returns non-zero and
-   fails the step — breaking exactly the OIDC path it's meant to enable. Use a
-   real `if` block.
-2. **`node-version: 'lts/*'`.** Pin from `.nvmrc` instead
-   (`node-version-file: '.nvmrc'`) so local and CI can't drift.
+One thing not to copy verbatim from the starter: **`node-version: 'lts/*'`.**
+Pin from `.nvmrc` instead (`node-version-file: '.nvmrc'`) so local and CI can't
+drift.
 
 If you ever reconsider pnpm: `pnpm publish` has no `--provenance` flag (checked
 against pnpm 11.18), so you'd have to install with pnpm and publish with npm.
 That split, plus pnpm's `allowBuilds` config, is the whole reason this repo went
 back to npm — see `docs/n8n-readiness-audit.md`.
 
-**B. npm trust.** Prefer OIDC trusted publishing over a long-lived token:
+**B. npm trust.** Use OIDC trusted publishing, not a long-lived token:
 
 npmjs.com → the package → **Settings → Publish access → Trusted Publishers →
 Add a publisher → GitHub Actions**, then fill in:
@@ -363,9 +357,8 @@ Add a publisher → GitHub Actions**, then fill in:
 - Workflow name: `publish.yml` (the *filename*, not the `name:` field)
 - Environment: blank
 
-With OIDC configured, leave `NPM_TOKEN` unset. Fallback is a **Granular Access
-Token** scoped to this package with read+write publish, stored as the
-`NPM_TOKEN` Actions secret.
+The package's publishing access is set to require 2FA and disallow tokens, so
+there is no `NPM_TOKEN` fallback. The old secret was deleted in December 2026.
 
 **C. Node version.** Set the workflow's `node-version` to match `.nvmrc` and to
 be ≥ 22.22.0.
