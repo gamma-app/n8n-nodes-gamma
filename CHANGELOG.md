@@ -5,6 +5,30 @@ All notable changes to `@gammatech/n8n-nodes-gamma`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-09
+
+Brings the node's API-driven lists back in step with Gamma's API.
+
+### Added
+
+- **Webpage format for Create with Gamma 5.** The agent API now builds
+  webpages, created as a Gamma site. Before, the node only offered webpage
+  through Create (Classic).
+
+### Removed
+
+- **Seven retired image models:** Luma Photon, Luma Photon Flash, and the GPT
+  Image 1 family (GPT Image, GPT Image Detailed, GPT Image Mini Low, Mini
+  Medium and Mini High). Gamma retired them upstream. A workflow still pinned to
+  one keeps working: Gamma swaps in the replacement (Flux 2 Fast for the Luma
+  models, GPT Image 2 models for GPT Image 1) and returns a warning naming it.
+  Re-pick the model to choose the replacement yourself.
+
+### Fixed
+
+- **`sync:enums` read the docs' new Retired models table as live models,** so
+  the daily API enum drift job failed. It now stops at that table.
+
 ## [0.6.1] - 2026-10-13
 
 Fixes from n8n's verification review of 0.6.0.

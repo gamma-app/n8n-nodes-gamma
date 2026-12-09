@@ -22,20 +22,13 @@ export const IMAGE_MODEL_OPTIONS: INodePropertyOptions[] = [
 	{ name: "Flux Kontext Fast", value: "flux-kontext-fast", description: "2 credits per image" },
 	{ name: "Flux Kontext Max", value: "flux-kontext-max", description: "40 credits per image" },
 	{ name: "Flux Kontext Pro", value: "flux-kontext-pro", description: "20 credits per image" },
-	{ name: "GPT Image", value: "gpt-image-1-medium", description: "30 credits per image" },
 	{ name: "GPT Image 2", value: "gpt-image-2", description: "20 credits per image" },
 	{ name: "GPT Image 2 HD", value: "gpt-image-2-hd", description: "115 credits per image" },
 	{ name: "GPT Image 2 Mini", value: "gpt-image-2-mini", description: "5 credits per image" },
-	{ name: "GPT Image Detailed", value: "gpt-image-1-high", description: "120 credits per image" },
-	{ name: "GPT Image Mini High", value: "gpt-image-1-mini-high", description: "20 credits per image" },
-	{ name: "GPT Image Mini Low", value: "gpt-image-1-mini-low", description: "2 credits per image" },
-	{ name: "GPT Image Mini Medium", value: "gpt-image-1-mini-medium", description: "8 credits per image" },
 	{ name: "Ideogram 3", value: "ideogram-v3", description: "20 credits per image" },
 	{ name: "Ideogram 3 Quality", value: "ideogram-v3-quality", description: "45 credits per image" },
 	{ name: "Ideogram 3 Turbo", value: "ideogram-v3-turbo", description: "6 credits per image" },
 	{ name: "Leonardo Phoenix", value: "leonardo-phoenix", description: "15 credits per image" },
-	{ name: "Luma Photon", value: "luma-photon-1", description: "10 credits per image" },
-	{ name: "Luma Photon Flash", value: "luma-photon-flash-1", description: "2 credits per image" },
 	{ name: "Nano Banana 2", value: "gemini-3.1-flash-image", description: "50 credits per image" },
 	{ name: "Nano Banana 2 HD", value: "gemini-3.1-flash-image-hd", description: "75 credits per image" },
 	{ name: "Nano Banana 2 Mini", value: "gemini-3.1-flash-image-mini", description: "34 credits per image" },
@@ -152,4 +145,4 @@ export const CARD_DIMENSION_OPTIONS: Record<string, INodePropertyOptions[]> = {
 
 /** Image-model values the spec accepts but the image-model reference table does
  *  not document (video models). Kept for drift visibility, not offered in the UI. */
-export const UNDOCUMENTED_MODEL_VALUES = ["leonardo-motion-2","leonardo-motion-2-fast","luma-ray-2","luma-ray-2-flash","veo-3.1","veo-3.1-fast"] as const;
+export const UNDOCUMENTED_MODEL_VALUES = ["leonardo-motion-2","leonardo-motion-2-fast","veo-3.1","veo-3.1-fast"] as const;

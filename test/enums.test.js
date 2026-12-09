@@ -50,6 +50,21 @@ describe('tableRows', () => {
 	});
 });
 
+describe('liveModelsSection', () => {
+	it('drops the retired-models table so retired strings are not offered', () => {
+		const md = [
+			'| Model Name | String | Credits/Image |',
+			'| Flux 2 Fast | `flux-2-klein` | 2 |',
+			'### Retired models',
+			'| Retired model | String | Replacement |',
+			'| Luma Photon | `luma-photon-1` | Flux 2 Fast (`flux-2-klein`) |',
+		].join('\n');
+		const keys = gen.tableRows(gen.liveModelsSection(md)).map((r) => r[1]);
+		assert.ok(keys.includes('`flux-2-klein`'));
+		assert.ok(!keys.includes('`luma-photon-1`'));
+	});
+});
+
 describe('unbacktick', () => {
 	it('strips backticks and trims', () => {
 		assert.strictEqual(gen.unbacktick(' `flux-1-pro` '), 'flux-1-pro');

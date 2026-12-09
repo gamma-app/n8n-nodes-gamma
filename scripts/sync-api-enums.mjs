@@ -55,6 +55,8 @@ export function tableRows(md) {
 		.filter((cells) => !/^-+$/.test(cells[1]));
 }
 
+export const liveModelsSection = (md) => md.split(/^#+\s*Retired models/im)[0];
+
 export const unbacktick = (s) => s.replace(/`/g, '').trim();
 // n8n's linter sorts option names with localeCompare; match it exactly.
 export const byName = (a, b) => a.name.localeCompare(b.name);
@@ -86,7 +88,7 @@ const specEnums = {
 };
 
 // --- image models: names + credits from the reference tables ----------------
-const modelRows = tableRows(modelsMd)
+const modelRows = tableRows(liveModelsSection(modelsMd))
 	.filter((c) => c.length === 3 && /^`[a-z0-9.\-]+`$/i.test(c[1]))
 	.map(([name, key, credits]) => ({ name, value: unbacktick(key), credits: credits.trim() }));
 
